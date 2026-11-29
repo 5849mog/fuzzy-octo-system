@@ -7,6 +7,7 @@
   var current = document.currentScript;
   var base = current && current.src ? new URL('.', current.src).href : 'https://5849mog.github.io/fuzzy-octo-system/';
   function init() {
+    if (!document.body) { document.addEventListener('DOMContentLoaded', init, { once: true }); return; }
     try {
       if (!window.eruda) throw new Error('Eruda unavailable');
       window.eruda.init();
